@@ -2,6 +2,11 @@
 
 Overzicht van wijzigingen per versie van de Open Product-plugin.
 
+## 2.0.0
+
+Vereist Valtimo 13.57.0 of hoger. De plugin is bijgewerkt naar Spring Boot 4 en Jackson 3 en werkt daardoor niet
+meer met eerdere Valtimo-versies.
+
 ## 1.4.1
 
 Actie 'Product aanmaken': de aanvraagzaak-URN en -URL zijn niet meer allebei verplicht; één van de twee is genoeg, want Open Producten vult de andere aan via zijn URN-mapping. Prijs en frequentie zijn verplicht en worden gecontroleerd voordat Open Producten wordt aangeroepen. 'Gepubliceerd' en 'Zaakdocumenten koppelen' kies je nu met een ja/nee-keuzelijst. Actie 'Product bijwerken': nieuwe velden om zaakdocumenten te koppelen en om een procesvariabele met documenten op te geven. Een product zonder prijs of frequentie (Open Producten geeft dan een lege waarde terug) wordt nu correct ingelezen.

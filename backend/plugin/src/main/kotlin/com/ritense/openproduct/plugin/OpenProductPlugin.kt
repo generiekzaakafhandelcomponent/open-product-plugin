@@ -16,7 +16,6 @@
 
 package com.ritense.openproduct.plugin
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.openproduct.client.DataBindingConfig
 import com.ritense.openproduct.client.DocumentRequest
 import com.ritense.openproduct.client.EigenaarRequest
@@ -39,6 +38,7 @@ import com.ritense.valueresolver.ValueResolverService
 import com.ritense.zakenapi.ZakenApiPlugin
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.math.BigInteger
 import java.net.URI
 import java.util.UUID

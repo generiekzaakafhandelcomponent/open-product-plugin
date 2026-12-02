@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-val jacksonModuleKotlinVersion: String by project
 val tokenAuthenticationVersion: String by project
 val kotlinLoggingVersion: String by project
 val okhttpVersion: String by project
@@ -40,7 +39,7 @@ dependencies {
 
     compileOnly("org.springframework.boot:spring-boot-starter-web")
     compileOnly("org.springframework.boot:spring-boot-starter-security")
-    compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin:$jacksonModuleKotlinVersion")
+    compileOnly("tools.jackson.module:jackson-module-kotlin")
 
     compileOnly("io.github.oshai:kotlin-logging:$kotlinLoggingVersion")
 

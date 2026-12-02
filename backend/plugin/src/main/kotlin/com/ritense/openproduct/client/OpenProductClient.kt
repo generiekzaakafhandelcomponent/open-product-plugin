@@ -1,6 +1,5 @@
 package com.ritense.openproduct.client
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.tokenauthentication.plugin.TokenAuthenticationPlugin
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.http.HttpHeaders
@@ -13,6 +12,7 @@ import org.springframework.web.client.ResourceAccessException
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.RestClientResponseException
 import org.springframework.web.util.UriBuilder
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.IOException
 import java.net.URI
 import java.util.UUID
@@ -248,7 +248,7 @@ class OpenProductClient {
             .build()
 
     // Follows 'next' by its query only, so a base URL behind a proxy or with a path prefix keeps working.
-    private fun <P, T> getAllPages(
+    private fun <P : Any, T> getAllPages(
         operation: String,
         baseUrl: String,
         authenticationPlugin: TokenAuthenticationPlugin,
@@ -262,12 +262,13 @@ class OpenProductClient {
         val results = mutableListOf<T>()
         var pageQuery: String? = null
         do {
+            val currentQuery = pageQuery
             val uri: (UriBuilder) -> URI = { builder ->
                 builder.path(path)
-                if (pageQuery == null) {
+                if (currentQuery == null) {
                     queryParams.forEach { (name, value) -> builder.queryParam(name, value) }
                 } else {
-                    builder.query(pageQuery)
+                    builder.query(currentQuery)
                 }
                 builder.build()
             }
