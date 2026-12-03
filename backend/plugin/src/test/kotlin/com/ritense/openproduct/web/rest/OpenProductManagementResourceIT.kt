@@ -16,7 +16,6 @@
 
 package com.ritense.openproduct.web.rest
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.openproduct.BaseIntegrationTest
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimo.contract.authentication.AuthoritiesConstants.ADMIN
@@ -27,12 +26,13 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.security.test.context.support.WithMockUser
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
+import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 
 @AutoConfigureMockMvc
