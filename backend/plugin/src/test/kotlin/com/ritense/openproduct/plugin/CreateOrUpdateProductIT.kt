@@ -16,8 +16,6 @@
 
 package com.ritense.openproduct.plugin
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.openproduct.BaseIntegrationTest
 import com.ritense.plugin.service.PluginService
 import com.ritense.plugin.web.rest.request.PluginProcessLinkCreateDto
@@ -36,6 +34,8 @@ import org.operaton.bpm.engine.RepositoryService
 import org.operaton.bpm.engine.RuntimeService
 import org.operaton.bpm.engine.runtime.ProcessInstance
 import org.springframework.beans.factory.annotation.Autowired
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -221,7 +221,7 @@ class CreateOrUpdateProductIT : BaseIntegrationTest() {
         assertThat(requests.map { it.method }).containsExactly("GET", "GET", "PATCH")
         val body = body(requests[2])
         assertThat(
-            body.fieldNames().asSequence().toList(),
+            body.propertyNames().asSequence().toList(),
         ).containsExactlyInAnyOrder("naam", "dataobject", "documenten")
         assertThat(body["naam"].asText()).isEqualTo("Parkeervergunning XY-99-ZZ")
         assertThat(body["dataobject"].toString()).isEqualTo("""{"kenteken":"XY-99-ZZ","bestaand":"blijft"}""")
@@ -393,7 +393,8 @@ class CreateOrUpdateProductIT : BaseIntegrationTest() {
                 .addClasspathResource(
                     "bpmn/open-product-action-test.bpmn",
                 ).deploy()
-        val definition = repositoryService.createProcessDefinitionQuery().deploymentId(deployment.id).singleResult()
+        val definition =
+            requireNotNull(repositoryService.createProcessDefinitionQuery().deploymentId(deployment.id).singleResult())
         processLinkService.getProcessLinks(definition.id).forEach { processLinkService.deleteProcessLink(it.id) }
         processLinkService.createProcessLink(
             PluginProcessLinkCreateDto(
@@ -406,7 +407,10 @@ class CreateOrUpdateProductIT : BaseIntegrationTest() {
             ),
             null,
         )
-        return runtimeService.startProcessInstanceById(definition.id, UUID.randomUUID().toString(), variables)
+        // Null values are valid process variables
+        @Suppress("UNCHECKED_CAST")
+        val processVariables = variables as Map<String, Any>
+        return runtimeService.startProcessInstanceById(definition.id, UUID.randomUUID().toString(), processVariables)
     }
 
     private fun givenProducts(vararg products: String) {
